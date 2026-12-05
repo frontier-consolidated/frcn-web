@@ -42,7 +42,7 @@ import {
 import { gqlErrorBadState, gqlErrorBotPermission } from "../graphql/schema/gqlError";
 import { logger } from "../logger";
 
-const EVENT_EXPIRE_AFTER = 24 * 3600 * 1000;
+const EVENT_EXPIRE_AFTER = 1 * 3600 * 1000;
 
 export enum EventReminder {
 	OnStart = "ON_START",
