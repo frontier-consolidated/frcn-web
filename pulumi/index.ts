@@ -67,7 +67,8 @@ const backendImage = new docker.Image(`${appName}-backend-image`, {
 		target: "backend"
 	},
 	imageName: backendRepository.repository.repositoryUrl,
-	registry: backendRepository.registry
+	registry: backendRepository.registry,
+	buildOnPreview: true
 });
 
 const webRepository = createRepository(`${repositoryName}/web`);
