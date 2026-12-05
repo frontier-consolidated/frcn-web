@@ -1,7 +1,7 @@
-import type { Event, EventChannel } from "../../__generated__/client";
 import { type BaseMessageOptions, EmbedBuilder, TextChannel } from "discord.js";
 
 import type { DiscordClient } from "..";
+import type { Event, EventChannel } from "../../__generated__/client";
 import { database } from "../../database";
 import { logger } from "../../logger";
 import { $discord } from "../../services/discord";
@@ -86,9 +86,10 @@ export async function buildEventChannelCalendarMessage(id: number, client: Disco
 			value: `>>> ${started
 				.map((event) => {
 					const startTime = Math.round(event.startAt!.getTime() / 1000);
+					const scheduledEndTime = Math.floor((event.startAt!.getTime() + event.duration!) / 1000);
 					return `<t:${startTime}:t> **[${event.name}](${
 						channelLink + event.discordEventMessageId
-					})** <t:${startTime}:R>`;
+					})** ends <t:${scheduledEndTime}:R>`;
 				})
 				.join("\n")}`
 		});
